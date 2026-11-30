@@ -456,16 +456,13 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-center">
                     <input type="text" id="cad-f-placa" placeholder="Placa *" class="border p-2 rounded text-sm uppercase">
                     <input type="text" id="cad-f-modelo" placeholder="Modelo / Cor *" class="border p-2 rounded text-sm sm:col-span-2">
-                    <div class="flex gap-2">
-                        <input type="number" id="cad-f-km" placeholder="KM Atual" class="border p-2 rounded text-sm w-full">
-                        <button type="button" onclick="salvarNovaFrota()"
-                            class="bg-blue-700 text-white text-xs font-semibold px-4 rounded hover:bg-blue-800 shrink-0">
-                            Salvar
-                        </button>
-                    </div>
+                    <button type="button" onclick="salvarNovaFrota()"
+                        class="bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded hover:bg-blue-800 justify-self-start sm:justify-self-end">
+                        Salvar
+                    </button>
                 </div>
 
                 <div class="overflow-x-auto border rounded-lg">
@@ -474,7 +471,6 @@
                             <tr>
                                 <th class="p-2.5">Placa</th>
                                 <th class="p-2.5">Modelo</th>
-                                <th class="p-2.5">KM Atual</th>
                                 <th class="p-2.5 text-right">Ação</th>
                             </tr>
                         </thead>
@@ -882,7 +878,6 @@
                 <tr>
                     <td class="p-2.5 font-bold">${f.placa}</td>
                     <td class="p-2.5 text-slate-700">${f.modelo}</td>
-                    <td class="p-2.5 text-slate-600">${f.km_atual !== null && f.km_atual !== undefined ? f.km_atual + ' km' : '-'}</td>
                     <td class="p-2.5 text-right">
                         <button type="button" onclick="excluirFrota(${f.id})"
                             class="text-xs bg-red-50 text-red-700 hover:bg-red-100 px-2.5 py-1 rounded">
@@ -890,7 +885,7 @@
                         </button>
                     </td>
                 </tr>
-            `).join('') || '<tr><td colspan="4" class="p-3 text-center text-slate-400">Nenhum veículo de frota cadastrado</td></tr>';
+            `).join('') || '<tr><td colspan="3" class="p-3 text-center text-slate-400">Nenhum veículo de frota cadastrado</td></tr>';
 
             if (isAdminAtual()) {
                 await carregarListaVigilantes();
@@ -935,7 +930,6 @@
         async function salvarNovaFrota() {
             const placa = document.getElementById('cad-f-placa').value.trim().toUpperCase();
             const modelo = document.getElementById('cad-f-modelo').value.trim();
-            const km_atual = document.getElementById('cad-f-km').value.trim();
 
             if (!placa || !modelo) {
                 return alert('Informe placa e modelo do veículo.');
@@ -944,7 +938,7 @@
             const res = await fetch('/api/frotas', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ placa, modelo, km_atual: km_atual || null })
+                body: JSON.stringify({ placa, modelo })
             });
 
             if (!res.ok) {
@@ -954,7 +948,6 @@
 
             document.getElementById('cad-f-placa').value = '';
             document.getElementById('cad-f-modelo').value = '';
-            document.getElementById('cad-f-km').value = '';
             carregarListasCadastros();
             alert('Veículo da frota cadastrado com sucesso.');
         }
