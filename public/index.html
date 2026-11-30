@@ -269,7 +269,6 @@
                         <input type="time" id="f-hora-frota" title="Horário manual (opcional)" class="border p-2 rounded w-full text-xs">
                         <span class="text-[10px] text-slate-400 col-span-2 block">Data/Hora manual (vazio = agora)</span>
                     </div>
-                    <input type="number" id="f-km" placeholder="KM Inicial" class="border p-2 rounded sm:col-span-2">
                 </div>
 
                 <!-- Campos quando selecionado VISITANTE / PRESTADORA -->
@@ -325,7 +324,6 @@
                             <th class="p-3">Hora</th>
                             <th class="p-3">Veículo</th>
                             <th class="p-3">Motorista / Doc / Empresa</th>
-                            <th class="p-3">KM (Ini/Fim)</th>
                             <th class="p-3">Status</th>
                             <th class="p-3 text-right">Ação</th>
                         </tr>
@@ -1239,26 +1237,22 @@
             }
 
             box.innerHTML = lista.map(f => `
-                <button type="button" onclick="selecionarCarroFrota(${f.id}, '${(f.placa || '').replace(/'/g, "\\'")}', '${(f.modelo || '').replace(/'/g, "\\'")}', ${f.km_atual ?? 'null'})"
+                <button type="button" onclick="selecionarCarroFrota(${f.id}, '${(f.placa || '').replace(/'/g, "\\'")}', '${(f.modelo || '').replace(/'/g, "\\'")}')"
                     class="w-full text-left px-3 py-2 text-xs hover:bg-slate-100 border-b last:border-b-0 flex justify-between items-center">
                     <div>
                         <span class="font-bold text-slate-800">${f.placa}</span>
                         <span class="text-slate-600 ml-1">${f.modelo}</span>
                     </div>
-                    <span class="text-slate-500">${f.km_atual !== null && f.km_atual !== undefined ? 'KM: ' + f.km_atual : ''}</span>
                 </button>
             `).join('');
             box.classList.remove('hidden');
         }
 
-        function selecionarCarroFrota(id, placa, modelo, kmAtual) {
+        function selecionarCarroFrota(id, placa, modelo) {
             veiculoFrotaSelecionadoId = id;
             document.getElementById('f-busca').value = `${placa} - ${modelo}`;
             document.getElementById('f-placa').value = placa;
             document.getElementById('f-modelo').value = modelo;
-            if (kmAtual !== null && kmAtual !== undefined && kmAtual !== '') {
-                document.getElementById('f-km').value = kmAtual;
-            }
             document.getElementById('sugestoes-frota').classList.add('hidden');
         }
 
@@ -1298,12 +1292,11 @@
                         <td class="p-3">${fmtHora(v.data_entrada_saida)}</td>
                         <td class="p-3 font-bold">${v.placa} <span class="font-normal text-slate-600">- ${v.modelo || '-'}</span></td>
                         <td class="p-3 text-slate-600">${motInfo}</td>
-                        <td class="p-3">${v.km_inicial || '-'} / ${v.km_final || '-'}</td>
                         <td class="p-3">${v.status !== 'FINALIZADO' ? '<span class="px-2 py-0.5 text-xs bg-blue-100 text-blue-800 rounded">Ativo</span>' : '<span class="px-2 py-0.5 text-xs bg-slate-200 rounded">Finalizado</span>'}</td>
-                        <td class="p-3 text-right">${v.status !== 'FINALIZADO' ? `<button onclick="retornarFrota(${v.id}, '${v.tipo_operacao}')" class="bg-blue-700 text-white px-2.5 py-1 rounded text-xs">Finalizar</button>` : '-'}</td>
+                        <td class="p-3 text-right">${v.status !== 'FINALIZADO' ? `<button onclick="retornarFrota(${v.id})" class="bg-blue-700 text-white px-2.5 py-1 rounded text-xs">Finalizar</button>` : '-'}</td>
                     </tr>
                 `;
-            }).join('') || '<tr><td colspan="6" class="p-4 text-center text-slate-400">Nenhum registro encontrado</td></tr>';
+            }).join('') || '<tr><td colspan="5" class="p-4 text-center text-slate-400">Nenhum registro encontrado</td></tr>';
         }
 
         async function loadFrotas() {
@@ -1342,7 +1335,7 @@
                         placa,
                         modelo,
                         motorista,
-                        km_inicial: document.getElementById('f-km').value,
+                        km_inicial: null,
                         registrado_por: getNomeVigilante(),
                         ...(dataManual ? { data_entrada_saida: dataManual } : {})
                     })
@@ -1384,16 +1377,11 @@
             loadFrotas();
         }
 
-        async function retornarFrota(id, operacao) {
-            let km_final = null;
-            if (operacao === 'FROTA_SAIDA') {
-                km_final = prompt('KM Final (opcional):');
-                if (km_final === null) return;
-            }
+        async function retornarFrota(id) {
             await fetch(`/api/veiculos/${id}/finalizar`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ km_final, finalizado_por: getNomeVigilante() })
+                body: JSON.stringify({ km_final: null, finalizado_por: getNomeVigilante() })
             });
             loadFrotas();
         }
