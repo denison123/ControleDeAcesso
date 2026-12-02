@@ -11,9 +11,11 @@
             .no-print {
                 display: none !important;
             }
+
             body {
                 background: #ffffff !important;
             }
+
             main {
                 max-width: 100% !important;
                 padding: 0 !important;
@@ -42,8 +44,7 @@
                 <input type="password" id="login-senha" required autocomplete="current-password" placeholder="••••••••"
                     class="w-full border p-2 rounded">
             </div>
-            <button type="submit"
-                class="w-full bg-slate-900 text-white font-semibold py-2 rounded hover:bg-slate-800">
+            <button type="submit" class="w-full bg-slate-900 text-white font-semibold py-2 rounded hover:bg-slate-800">
                 Entrar
             </button>
         </form>
@@ -53,11 +54,17 @@
         <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
             <h1 class="text-lg font-bold">SISTEMA PORTARIA — POLO SEGURANÇA</h1>
             <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
-                <span class="bg-slate-800 px-3 py-1 rounded">Pedestres: <strong id="cnt-ped" class="text-amber-400">0</strong></span>
-                <span class="bg-slate-800 px-3 py-1 rounded">Frotas: <strong id="cnt-fro" class="text-blue-400">0</strong></span>
-                <span class="bg-slate-800 px-3 py-1 rounded">Encomendas: <strong id="cnt-enc" class="text-emerald-400">0</strong></span>
+                <span class="bg-slate-800 px-3 py-1 rounded">Pedestres: <strong id="cnt-ped"
+                        class="text-amber-400">0</strong></span>
+                <span class="bg-slate-800 px-3 py-1 rounded">Frotas: <strong id="cnt-fro"
+                        class="text-blue-400">0</strong></span>
+                <span class="bg-slate-800 px-3 py-1 rounded">Encomendas: <strong id="cnt-enc"
+                        class="text-emerald-400">0</strong></span>
+                <span class="bg-slate-800 px-3 py-1 rounded">Chaves: <strong id="cnt-chv"
+                        class="text-purple-400">0</strong></span>
                 <div class="bg-slate-800 px-3 py-1 rounded flex items-center gap-2">
-                    <span class="text-xs text-slate-300">Vigilante: <strong id="vigilante-logado" class="text-white">-</strong></span>
+                    <span class="text-xs text-slate-300">Vigilante: <strong id="vigilante-logado"
+                            class="text-white">-</strong></span>
                     <button type="button" onclick="sairSistema()"
                         class="text-xs bg-slate-700 hover:bg-slate-600 px-2 py-0.5 rounded text-slate-200">
                         Sair
@@ -70,43 +77,63 @@
     <main class="max-w-5xl mx-auto px-4 py-6">
         <!-- Abas principais com ícones -->
         <div class="no-print flex flex-wrap gap-2 border-b border-slate-300 mb-6">
-            <button type="button" onclick="selecionarAba('pedestres', 'p-nome')" id="btn-pedestres"
+            <button type="button" onclick="selecionarAba('pedestres', 'p-busca-colab')" id="btn-pedestres"
                 class="aba inline-flex items-center gap-2 px-4 py-2 font-semibold border-b-2 border-slate-900 text-slate-900">
-                <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="12" cy="5" r="2" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 22l2-7 3 2v5M12 9l-2 4-3 2M12 9l2 2 3 1" />
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M10 22l2-7 3 2v5M12 9l-2 4-3 2M12 9l2 2 3 1" />
                 </svg>
                 <span>Pedestres</span>
             </button>
 
             <button type="button" onclick="selecionarAba('frotas', 'f-busca')" id="btn-frotas"
                 class="aba inline-flex items-center gap-2 px-4 py-2 font-semibold text-slate-500 hover:text-slate-800">
-                <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11m-14 0h14m-14 0v6a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-6M7.5 14h.01M16.5 14h.01" />
+                <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11m-14 0h14m-14 0v6a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-6M7.5 14h.01M16.5 14h.01" />
                 </svg>
                 <span>Frotas</span>
             </button>
 
             <button type="button" onclick="selecionarAba('encomendas', 'e-dest')" id="btn-encomendas"
                 class="aba inline-flex items-center gap-2 px-4 py-2 font-semibold text-slate-500 hover:text-slate-800">
-                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
                 <span>Encomendas</span>
             </button>
 
-            <button type="button" onclick="selecionarAba('cadastros', 'cad-c-nome')" id="btn-cadastros"
+            <button type="button" onclick="selecionarAba('clavicularios', 'ch-busca-chave')" id="btn-clavicularios"
                 class="aba inline-flex items-center gap-2 px-4 py-2 font-semibold text-slate-500 hover:text-slate-800">
-                <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                </svg>
+                <span>Claviculários</span>
+            </button>
+
+            <button type="button" onclick="selecionarAba('cadastros', 'cad-c-nome')" id="btn-cadastros"
+                class="aba hidden inline-flex items-center gap-2 px-4 py-2 font-semibold text-slate-500 hover:text-slate-800">
+                <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
                 </svg>
                 <span>Cadastros</span>
             </button>
 
-            <button type="button" onclick="selecionarAba('relatorios')" id="btn-relatorios"
+            <button type="button" onclick="selecionarAba('relatorios', 'rel-busca')" id="btn-relatorios"
                 class="aba inline-flex items-center gap-2 px-4 py-2 font-semibold text-slate-500 hover:text-slate-800">
-                <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
                 <span>Relatórios</span>
             </button>
@@ -117,62 +144,73 @@
             <form onsubmit="addPedestre(event)" class="bg-white p-4 rounded-lg shadow-sm border space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap gap-2">
-                        <button type="button" id="tipo-btn-visitante" onclick="setTipoPedestre('Visitante')"
-                            class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-900 text-white transition">
-                            Visitante
-                        </button>
                         <button type="button" id="tipo-btn-colaborador" onclick="setTipoPedestre('Colaborador')"
-                            class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-900 text-white transition">
                             Colaborador
+                        </button>
+                        <button type="button" id="tipo-btn-visitante" onclick="setTipoPedestre('Visitante')"
+                            class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            Visitante
                         </button>
                     </div>
 
-                    <button type="button" onclick="selecionarAba('cadastros', 'cad-c-nome')"
-                        class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition">
+                    <button type="button" id="btn-atalho-cad-colab" onclick="selecionarAba('cadastros', 'cad-c-nome')"
+                        class="hidden text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition">
                         Gerenciar Colaboradores na Aba Cadastros
                     </button>
                 </div>
 
-                <!-- Campos Visitante -->
-                <div id="campos-visitante" class="grid grid-cols-1 sm:grid-cols-6 gap-3 items-start">
-                    <input type="text" id="p-nome" placeholder="Nome Completo *" required class="border p-2 rounded sm:col-span-2">
-                    <input type="text" id="p-doc" placeholder="CPF ou RG *" required class="border p-2 rounded">
-                    <input type="text" id="p-destino" placeholder="Destino dentro da empresa *" required class="border p-2 rounded">
-                    <input type="text" id="p-resp" placeholder="Responsável *" required class="border p-2 rounded">
-                    <div class="grid grid-cols-2 gap-1.5">
-                        <input type="date" id="p-data-vis" title="Data manual (opcional)" class="border p-2 rounded w-full text-xs">
-                        <input type="time" id="p-hora-vis" title="Horário manual (opcional)" class="border p-2 rounded w-full text-xs">
-                        <span class="text-[10px] text-slate-400 col-span-2 block">Data/Hora manual (vazio = agora)</span>
-                    </div>
-                </div>
-
                 <!-- Campos Colaborador -->
-                <div id="campos-colaborador" class="hidden grid grid-cols-1 sm:grid-cols-4 gap-3 items-start">
+                <div id="campos-colaborador" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-start">
                     <div class="relative">
                         <input type="text" id="p-busca-colab" oninput="buscarColaboradores(this.value, 'pedestre')"
-                            onfocus="buscarColaboradores(this.value, 'pedestre')" placeholder="Buscar colaborador cadastrado *"
-                            autocomplete="off" class="border p-2 rounded w-full">
+                            onfocus="buscarColaboradores(this.value, 'pedestre')"
+                            placeholder="Buscar colaborador cadastrado *" autocomplete="off"
+                            class="border p-2 rounded w-full">
                         <div id="sugestoes-colab-pedestre"
                             class="hidden absolute z-20 left-0 right-0 bg-white border border-slate-300 rounded shadow-md mt-1 max-h-48 overflow-y-auto">
                         </div>
                     </div>
-                    <input type="text" id="p-colab-nome" placeholder="Nome do Colaborador *" readonly
+                    <input type="text" id="p-colab-nome" placeholder="Nome do Colaborador *" required readonly
                         class="border p-2 rounded bg-slate-50 text-slate-700">
                     <input type="text" id="p-colab-depto" placeholder="Departamento" readonly
                         class="border p-2 rounded bg-slate-50 text-slate-600">
                     <div class="grid grid-cols-2 gap-1.5">
-                        <input type="date" id="p-data-colab" title="Data manual (opcional)" class="border p-2 rounded w-full text-xs">
-                        <input type="time" id="p-hora-colab" title="Horário manual (opcional)" class="border p-2 rounded w-full text-xs">
-                        <span class="text-[10px] text-slate-400 col-span-2 block">Data/Hora manual (vazio = agora)</span>
+                        <input type="date" id="p-data-colab" title="Data manual (opcional)"
+                            class="border p-2 rounded w-full text-xs">
+                        <input type="time" id="p-hora-colab" title="Horário manual (opcional)"
+                            class="border p-2 rounded w-full text-xs">
+                        <span class="text-[10px] text-slate-400 col-span-2 block">Data/Hora manual (vazio =
+                            agora)</span>
+                    </div>
+                </div>
+
+                <!-- Campos Visitante -->
+                <div id="campos-visitante" class="hidden grid grid-cols-1 sm:grid-cols-6 gap-3 items-start">
+                    <input type="text" id="p-nome" placeholder="Nome Completo *"
+                        class="border p-2 rounded sm:col-span-2">
+                    <input type="text" id="p-doc" placeholder="CPF ou RG *" class="border p-2 rounded">
+                    <input type="text" id="p-destino" placeholder="Destino dentro da empresa *"
+                        class="border p-2 rounded">
+                    <input type="text" id="p-resp" placeholder="Responsável *" class="border p-2 rounded">
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <input type="date" id="p-data-vis" title="Data manual (opcional)"
+                            class="border p-2 rounded w-full text-xs">
+                        <input type="time" id="p-hora-vis" title="Horário manual (opcional)"
+                            class="border p-2 rounded w-full text-xs">
+                        <span class="text-[10px] text-slate-400 col-span-2 block">Data/Hora manual (vazio =
+                            agora)</span>
                     </div>
                 </div>
 
                 <div class="flex justify-end">
                     <button type="submit"
                         class="inline-flex items-center justify-center gap-2 bg-slate-900 text-white font-semibold py-2 px-5 rounded hover:bg-slate-800">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="5" r="2" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 22l2-7 3 2v5M12 9l-2 4-3 2M12 9l2 2 3 1" />
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M10 22l2-7 3 2v5M12 9l-2 4-3 2M12 9l2 2 3 1" />
                         </svg>
                         <span>Registrar Entrada</span>
                     </button>
@@ -185,7 +223,8 @@
                     <input type="text" id="filtro-pedestres" oninput="renderPedestres()"
                         placeholder="Buscar registro para dar saída (nome, departamento, destino, doc)..."
                         class="border p-2 pr-8 rounded w-full text-sm">
-                    <button type="button" onclick="limparFiltro('filtro-pedestres', renderPedestres)" title="Limpar busca"
+                    <button type="button" onclick="limparFiltro('filtro-pedestres', renderPedestres)"
+                        title="Limpar busca"
                         class="hidden id-clear-filtro-pedestres absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold">
                         ✕
                     </button>
@@ -230,8 +269,8 @@
                         </button>
                     </div>
 
-                    <button type="button" onclick="selecionarAba('cadastros', 'cad-f-placa')"
-                        class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition">
+                    <button type="button" id="btn-atalho-cad-frota" onclick="selecionarAba('cadastros', 'cad-f-placa')"
+                        class="hidden text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition">
                         Gerenciar Frota na Aba Cadastros
                     </button>
                 </div>
@@ -239,9 +278,9 @@
                 <!-- Campos quando selecionado FROTA -->
                 <div id="campos-frota-propria" class="grid grid-cols-1 sm:grid-cols-6 gap-3 items-start">
                     <div class="relative sm:col-span-2">
-                        <input type="text" id="f-busca" oninput="buscarFrotas(this.value)" onfocus="buscarFrotas(this.value)"
-                            placeholder="Buscar veículo da frota cadastrado *" autocomplete="off"
-                            class="border p-2 rounded w-full">
+                        <input type="text" id="f-busca" oninput="buscarFrotas(this.value)"
+                            onfocus="buscarFrotas(this.value)" placeholder="Buscar veículo da frota cadastrado *"
+                            autocomplete="off" class="border p-2 rounded w-full">
                         <div id="sugestoes-frota"
                             class="hidden absolute z-20 left-0 right-0 bg-white border border-slate-300 rounded shadow-md mt-1 max-h-48 overflow-y-auto">
                         </div>
@@ -253,8 +292,7 @@
 
                     <!-- Motorista obrigatoriamente cadastrado no banco -->
                     <div class="relative sm:col-span-2">
-                        <input type="text" id="f-motorista-busca"
-                            oninput="onInputMotoristaFrota(this.value)"
+                        <input type="text" id="f-motorista-busca" oninput="onInputMotoristaFrota(this.value)"
                             onfocus="buscarColaboradores(this.value, 'frota')"
                             placeholder="Buscar colaborador (motorista) cadastrado *" required autocomplete="off"
                             class="border p-2 rounded w-full">
@@ -265,9 +303,12 @@
                     </div>
 
                     <div class="grid grid-cols-2 gap-1.5 sm:col-span-2">
-                        <input type="date" id="f-data-frota" title="Data manual (opcional)" class="border p-2 rounded w-full text-xs">
-                        <input type="time" id="f-hora-frota" title="Horário manual (opcional)" class="border p-2 rounded w-full text-xs">
-                        <span class="text-[10px] text-slate-400 col-span-2 block">Data/Hora manual (vazio = agora)</span>
+                        <input type="date" id="f-data-frota" title="Data manual (opcional)"
+                            class="border p-2 rounded w-full text-xs">
+                        <input type="time" id="f-hora-frota" title="Horário manual (opcional)"
+                            class="border p-2 rounded w-full text-xs">
+                        <span class="text-[10px] text-slate-400 col-span-2 block">Data/Hora manual (vazio =
+                            agora)</span>
                     </div>
                 </div>
 
@@ -275,22 +316,28 @@
                 <div id="campos-frota-visitante" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3 items-start">
                     <input type="text" id="fv-motorista" placeholder="Nome do Motorista *" class="border p-2 rounded">
                     <input type="text" id="fv-doc" placeholder="RG ou CPF *" class="border p-2 rounded">
-                    <input type="text" id="fv-placa" placeholder="Placa do Veículo *" class="border p-2 rounded uppercase">
+                    <input type="text" id="fv-placa" placeholder="Placa do Veículo *"
+                        class="border p-2 rounded uppercase">
                     <input type="text" id="fv-modelo" placeholder="Modelo do Veículo" class="border p-2 rounded">
                     <input type="text" id="fv-empresa" placeholder="Empresa" class="border p-2 rounded">
                     <input type="text" id="fv-destino" placeholder="Destino" class="border p-2 rounded w-full">
                     <div class="grid grid-cols-2 gap-1.5 sm:col-span-2">
-                        <input type="date" id="f-data-vis" title="Data manual (opcional)" class="border p-2 rounded w-full text-xs">
-                        <input type="time" id="f-hora-vis" title="Horário manual (opcional)" class="border p-2 rounded w-full text-xs">
-                        <span class="text-[10px] text-slate-400 col-span-2 block">Data/Hora manual (vazio = agora)</span>
+                        <input type="date" id="f-data-vis" title="Data manual (opcional)"
+                            class="border p-2 rounded w-full text-xs">
+                        <input type="time" id="f-hora-vis" title="Horário manual (opcional)"
+                            class="border p-2 rounded w-full text-xs">
+                        <span class="text-[10px] text-slate-400 col-span-2 block">Data/Hora manual (vazio =
+                            agora)</span>
                     </div>
                 </div>
 
                 <div class="flex justify-end">
                     <button type="submit" id="btn-submit-frota"
                         class="inline-flex items-center justify-center gap-2 bg-blue-700 text-white font-semibold py-2 px-5 rounded hover:bg-blue-800">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11m-14 0h14m-14 0v6a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-6M7.5 14h.01M16.5 14h.01" />
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11m-14 0h14m-14 0v6a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-6M7.5 14h.01M16.5 14h.01" />
                         </svg>
                         <span>Registrar Saída</span>
                     </button>
@@ -338,8 +385,7 @@
             <form onsubmit="addEncomenda(event)" class="bg-white p-4 rounded-lg shadow-sm border space-y-3">
                 <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-start">
                     <div class="relative">
-                        <input type="text" id="e-dest"
-                            oninput="onInputDestinatarioEncomenda(this.value)"
+                        <input type="text" id="e-dest" oninput="onInputDestinatarioEncomenda(this.value)"
                             onfocus="buscarColaboradores(this.value, 'encomenda')"
                             placeholder="Buscar colaborador destinatário *" required autocomplete="off"
                             class="border p-2 rounded w-full">
@@ -355,16 +401,21 @@
                     <input type="text" id="e-rem" placeholder="Remetente *" required class="border p-2 rounded">
                     <input type="text" id="e-vol" placeholder="Volume / NF" class="border p-2 rounded">
                     <div class="grid grid-cols-2 gap-1.5">
-                        <input type="date" id="e-data" title="Data manual (opcional)" class="border p-2 rounded w-full text-xs">
-                        <input type="time" id="e-hora" title="Horário manual (opcional)" class="border p-2 rounded w-full text-xs">
-                        <span class="text-[10px] text-slate-400 col-span-2 block">Data/Hora manual (vazio = agora)</span>
+                        <input type="date" id="e-data" title="Data manual (opcional)"
+                            class="border p-2 rounded w-full text-xs">
+                        <input type="time" id="e-hora" title="Horário manual (opcional)"
+                            class="border p-2 rounded w-full text-xs">
+                        <span class="text-[10px] text-slate-400 col-span-2 block">Data/Hora manual (vazio =
+                            agora)</span>
                     </div>
                 </div>
                 <div class="flex justify-end">
                     <button type="submit"
                         class="inline-flex items-center justify-center gap-2 bg-emerald-700 text-white font-semibold py-2 px-4 rounded hover:bg-emerald-800">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                         </svg>
                         <span>Registrar Encomenda</span>
                     </button>
@@ -377,7 +428,8 @@
                     <input type="text" id="filtro-encomendas" oninput="renderEncomendas()"
                         placeholder="Buscar encomenda para entregar (destinatário, remetente, volume, setor)..."
                         class="border p-2 pr-8 rounded w-full text-sm">
-                    <button type="button" onclick="limparFiltro('filtro-encomendas', renderEncomendas)" title="Limpar busca"
+                    <button type="button" onclick="limparFiltro('filtro-encomendas', renderEncomendas)"
+                        title="Limpar busca"
                         class="hidden id-clear-filtro-encomendas absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold">
                         ✕
                     </button>
@@ -407,23 +459,134 @@
             </div>
         </section>
 
-        <!-- 4. CADASTROS (COLABORADORES, VEÍCULOS DA FROTA & PORTEIROS/ADMIN) -->
+        <!-- 4. CLAVICULÁRIOS (RETIRADA E DEVOLUÇÃO PELO VIGILANTE) -->
+        <section id="sec-clavicularios" class="tela no-print hidden space-y-5">
+            <!-- Registro de Retirada de Chave pelo Vigilante -->
+            <form onsubmit="registrarRetiradaChave(event)" class="bg-white p-4 rounded-lg shadow-sm border space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Registrar Retirada de Chave</h2>
+                        <p class="text-xs text-slate-500">Selecione a chave disponível e informe quem irá retirar</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-start">
+                    <div class="relative">
+                        <input type="text" id="ch-busca-chave" oninput="onInputBuscaChave(this.value)"
+                            onfocus="buscarChavesDisponiveis(this.value)" placeholder="Buscar chave ou departamento *"
+                            required autocomplete="off" class="border p-2 rounded w-full">
+                        <input type="hidden" id="ch-id">
+                        <div id="sugestoes-chaves"
+                            class="hidden absolute z-20 left-0 right-0 bg-white border border-slate-300 rounded shadow-md mt-1 max-h-48 overflow-y-auto">
+                        </div>
+                        <span id="ch-selecionada-hint" class="text-[10px] text-slate-400 block mt-0.5">
+                            Apenas chaves disponíveis aparecem para retirada
+                        </span>
+                    </div>
+
+                    <div class="relative">
+                        <input type="text" id="ch-retirado-por"
+                            oninput="buscarColaboradores(this.value, 'chave_retirada')"
+                            onfocus="buscarColaboradores(this.value, 'chave_retirada')"
+                            placeholder="Quem irá retirar (nome) *" required autocomplete="off"
+                            class="border p-2 rounded w-full">
+                        <div id="sugestoes-colab-chave_retirada"
+                            class="hidden absolute z-20 left-0 right-0 bg-white border border-slate-300 rounded shadow-md mt-1 max-h-48 overflow-y-auto">
+                        </div>
+                        <span class="text-[10px] text-slate-400 block mt-0.5">
+                            Digite ou selecione colaborador
+                        </span>
+                    </div>
+
+                    <input type="text" id="ch-obs-retirada" placeholder="Motivo / Observação (opcional)"
+                        class="border p-2 rounded">
+
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <input type="date" id="ch-data" title="Data manual (opcional)"
+                            class="border p-2 rounded w-full text-xs">
+                        <input type="time" id="ch-hora" title="Horário manual (opcional)"
+                            class="border p-2 rounded w-full text-xs">
+                        <span class="text-[10px] text-slate-400 col-span-2 block">Data/Hora manual (vazio =
+                            agora)</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="submit"
+                        class="inline-flex items-center justify-center gap-2 bg-purple-700 text-white font-semibold py-2 px-5 rounded hover:bg-purple-800">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                        </svg>
+                        <span>Registrar Retirada</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Barra de busca rápida nas movimentações de Chaves -->
+            <div class="bg-white p-3 rounded-lg shadow-sm border flex flex-wrap items-center justify-between gap-2">
+                <div class="relative flex-1 min-w-[220px]">
+                    <input type="text" id="filtro-chaves" oninput="renderMovimentacoesChaves()"
+                        placeholder="Buscar movimentação para devolver (chave, código, departamento, quem retirou, quem devolveu)..."
+                        class="border p-2 pr-8 rounded w-full text-sm">
+                    <button type="button" onclick="limparFiltro('filtro-chaves', renderMovimentacoesChaves)"
+                        title="Limpar busca"
+                        class="hidden id-clear-filtro-chaves absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold">
+                        ✕
+                    </button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="btn-filtro-chv-pendentes" onclick="alternarFiltroPendentes('chaves')"
+                        class="px-3 py-1.5 rounded text-xs font-semibold bg-purple-100 text-purple-800 hover:bg-purple-200 transition">
+                        Apenas em uso
+                    </button>
+                    <span id="resumo-filtro-chaves" class="text-xs text-slate-500"></span>
+                </div>
+            </div>
+
+            <!-- Tabela de Retiradas e Devoluções -->
+            <div class="bg-white rounded-lg shadow-sm border overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 border-b text-slate-600">
+                        <tr>
+                            <th class="p-3">Retirada</th>
+                            <th class="p-3">Chave / Departamento</th>
+                            <th class="p-3">Retirado por</th>
+                            <th class="p-3">Devolução / Devolvido por</th>
+                            <th class="p-3">Status</th>
+                            <th class="p-3 text-right">Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tb-chaves" class="divide-y"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. CADASTROS (EXCLUSIVO ADMINISTRADOR: COLABORADORES, VEÍCULOS DA FROTA, CHAVES & PORTEIROS) -->
         <section id="sec-cadastros" class="tela no-print hidden space-y-6">
             <!-- Sub-seção A: Cadastro de Colaboradores -->
             <div class="bg-white p-4 rounded-lg shadow-sm border space-y-4">
                 <div class="flex flex-wrap justify-between items-center border-b pb-2">
                     <div>
+                        <span
+                            class="inline-block text-[10px] font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded mb-1">
+                            Restrito ao Administrador
+                        </span>
                         <h2 class="text-base font-bold text-slate-900">Cadastro de Colaboradores</h2>
-                        <p class="text-xs text-slate-500">Cadastre funcionários para seleção rápida em Pedestres, Motorista de Frota e Encomendas (com aviso por e-mail)</p>
+                        <p class="text-xs text-slate-500">Cadastre funcionários para seleção rápida em Pedestres,
+                            Motorista de Frota, Claviculários e Encomendas</p>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
-                    <input type="text" id="cad-c-nome" placeholder="Nome completo *" class="border p-2 rounded text-sm sm:col-span-2">
+                    <input type="text" id="cad-c-nome" placeholder="Nome completo *"
+                        class="border p-2 rounded text-sm sm:col-span-2">
                     <input type="text" id="cad-c-depto" placeholder="Departamento" class="border p-2 rounded text-sm">
                     <input type="text" id="cad-c-mat" placeholder="Matrícula" class="border p-2 rounded text-sm">
                     <div class="flex gap-2">
-                        <input type="email" id="cad-c-email" placeholder="E-mail" class="border p-2 rounded text-sm w-full">
+                        <input type="email" id="cad-c-email" placeholder="E-mail"
+                            class="border p-2 rounded text-sm w-full">
                         <button type="button" onclick="salvarNovoColaborador()"
                             class="bg-slate-900 text-white text-xs font-semibold px-4 rounded hover:bg-slate-800 shrink-0">
                             Salvar
@@ -431,15 +594,22 @@
                     </div>
                 </div>
 
-                <div class="overflow-x-auto border rounded-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <input type="text" id="filtro-cad-colaboradores" oninput="renderCadastroColaboradores()"
+                        placeholder="Buscar colaborador cadastrado (nome, departamento, matrícula, e-mail)..."
+                        class="border p-2 rounded text-sm flex-1 min-w-[240px]">
+                    <span id="resumo-cad-colaboradores" class="text-xs text-slate-500"></span>
+                </div>
+
+                <div class="max-h-64 overflow-y-auto overflow-x-auto border rounded-lg">
                     <table class="w-full text-left text-sm">
-                        <thead class="bg-slate-50 border-b text-slate-600">
+                        <thead class="bg-slate-50 border-b text-slate-600 sticky top-0 z-10">
                             <tr>
-                                <th class="p-2.5">Nome</th>
-                                <th class="p-2.5">Departamento</th>
-                                <th class="p-2.5">Matrícula</th>
-                                <th class="p-2.5">E-mail</th>
-                                <th class="p-2.5 text-right">Ação</th>
+                                <th class="p-2.5 bg-slate-50">Nome</th>
+                                <th class="p-2.5 bg-slate-50">Departamento</th>
+                                <th class="p-2.5 bg-slate-50">Matrícula</th>
+                                <th class="p-2.5 bg-slate-50">E-mail</th>
+                                <th class="p-2.5 bg-slate-50 text-right">Ação</th>
                             </tr>
                         </thead>
                         <tbody id="tb-cad-colaboradores" class="divide-y"></tbody>
@@ -451,27 +621,34 @@
             <div class="bg-white p-4 rounded-lg shadow-sm border space-y-4">
                 <div class="flex flex-wrap justify-between items-center border-b pb-2">
                     <div>
+                        <span
+                            class="inline-block text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-blue-800 px-2 py-0.5 rounded mb-1">
+                            Restrito ao Administrador
+                        </span>
                         <h2 class="text-base font-bold text-slate-900">Cadastro de Veículos da Frota</h2>
-                        <p class="text-xs text-slate-500">Cadastre veículos próprios da empresa para registrar saídas e retornos na aba Frotas</p>
+                        <p class="text-xs text-slate-500">Cadastre veículos próprios da empresa para registrar saídas e
+                            retornos na aba Frotas</p>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-center">
-                    <input type="text" id="cad-f-placa" placeholder="Placa *" class="border p-2 rounded text-sm uppercase">
-                    <input type="text" id="cad-f-modelo" placeholder="Modelo / Cor *" class="border p-2 rounded text-sm sm:col-span-2">
+                    <input type="text" id="cad-f-placa" placeholder="Placa *"
+                        class="border p-2 rounded text-sm uppercase">
+                    <input type="text" id="cad-f-modelo" placeholder="Modelo / Cor *"
+                        class="border p-2 rounded text-sm sm:col-span-2">
                     <button type="button" onclick="salvarNovaFrota()"
                         class="bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded hover:bg-blue-800 justify-self-start sm:justify-self-end">
                         Salvar
                     </button>
                 </div>
 
-                <div class="overflow-x-auto border rounded-lg">
+                <div class="max-h-56 overflow-y-auto overflow-x-auto border rounded-lg">
                     <table class="w-full text-left text-sm">
-                        <thead class="bg-slate-50 border-b text-slate-600">
+                        <thead class="bg-slate-50 border-b text-slate-600 sticky top-0 z-10">
                             <tr>
-                                <th class="p-2.5">Placa</th>
-                                <th class="p-2.5">Modelo</th>
-                                <th class="p-2.5 text-right">Ação</th>
+                                <th class="p-2.5 bg-slate-50">Placa</th>
+                                <th class="p-2.5 bg-slate-50">Modelo</th>
+                                <th class="p-2.5 bg-slate-50 text-right">Ação</th>
                             </tr>
                         </thead>
                         <tbody id="tb-cad-frotas" class="divide-y"></tbody>
@@ -479,11 +656,58 @@
                 </div>
             </div>
 
-            <!-- Sub-seção C: Cadastro de Porteiros / Vigilantes (EXCLUSIVO ADMIN) -->
-            <div id="box-admin-vigilantes" class="hidden bg-white p-4 rounded-lg shadow-sm border border-amber-300 space-y-4">
+            <!-- Sub-seção C: Cadastro de Chaves de Departamentos -->
+            <div id="box-admin-chaves" class="bg-white p-4 rounded-lg shadow-sm border border-purple-300 space-y-4">
                 <div class="flex flex-wrap justify-between items-center border-b pb-2">
                     <div>
-                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 px-2 py-0.5 rounded mb-1">
+                        <span
+                            class="inline-block text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-purple-800 px-2 py-0.5 rounded mb-1">
+                            Restrito ao Administrador
+                        </span>
+                        <h2 class="text-base font-bold text-slate-900">Cadastro de Chaves de Departamentos</h2>
+                        <p class="text-xs text-slate-500">Cadastre as chaves disponíveis no claviculário por
+                            departamento</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+                    <input type="text" id="cad-ch-codigo" placeholder="Código (ex.: CH-01) *"
+                        class="border p-2 rounded text-sm uppercase">
+                    <input type="text" id="cad-ch-nome" placeholder="Nome / Sala da chave *"
+                        class="border p-2 rounded text-sm">
+                    <input type="text" id="cad-ch-depto" placeholder="Departamento *"
+                        class="border p-2 rounded text-sm">
+                    <input type="text" id="cad-ch-desc" placeholder="Observação / Local"
+                        class="border p-2 rounded text-sm">
+                    <button type="button" onclick="salvarNovaChave()"
+                        class="bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold px-4 py-2 rounded">
+                        Cadastrar Chave
+                    </button>
+                </div>
+
+                <div class="max-h-56 overflow-y-auto overflow-x-auto border rounded-lg">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 border-b text-slate-600 sticky top-0 z-10">
+                            <tr>
+                                <th class="p-2.5 bg-slate-50">Código</th>
+                                <th class="p-2.5 bg-slate-50">Chave</th>
+                                <th class="p-2.5 bg-slate-50">Departamento</th>
+                                <th class="p-2.5 bg-slate-50">Situação</th>
+                                <th class="p-2.5 bg-slate-50 text-right">Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tb-cad-chaves" class="divide-y"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sub-seção D: Cadastro de Porteiros / Vigilantes (EXCLUSIVO ADMIN) -->
+            <div id="box-admin-vigilantes"
+                class="hidden bg-white p-4 rounded-lg shadow-sm border border-amber-300 space-y-4">
+                <div class="flex flex-wrap justify-between items-center border-b pb-2">
+                    <div>
+                        <span
+                            class="inline-block text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 px-2 py-0.5 rounded mb-1">
                             Restrito ao Administrador
                         </span>
                         <h2 class="text-base font-bold text-slate-900">Cadastro de Porteiros / Vigilantes</h2>
@@ -492,8 +716,10 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
-                    <input type="text" id="cad-v-nome" placeholder="Nome do porteiro *" class="border p-2 rounded text-sm">
-                    <input type="text" id="cad-v-usuario" placeholder="Usuário de login *" class="border p-2 rounded text-sm">
+                    <input type="text" id="cad-v-nome" placeholder="Nome do porteiro *"
+                        class="border p-2 rounded text-sm">
+                    <input type="text" id="cad-v-usuario" placeholder="Usuário de login *"
+                        class="border p-2 rounded text-sm">
                     <input type="password" id="cad-v-senha" placeholder="Senha *" class="border p-2 rounded text-sm">
                     <select id="cad-v-perfil" class="border p-2 rounded text-sm bg-white">
                         <option value="VIGILANTE">VIGILANTE</option>
@@ -505,15 +731,15 @@
                     </button>
                 </div>
 
-                <div class="overflow-x-auto border rounded-lg">
+                <div class="max-h-56 overflow-y-auto overflow-x-auto border rounded-lg">
                     <table class="w-full text-left text-sm">
-                        <thead class="bg-slate-50 border-b text-slate-600">
+                        <thead class="bg-slate-50 border-b text-slate-600 sticky top-0 z-10">
                             <tr>
-                                <th class="p-2.5">Nome</th>
-                                <th class="p-2.5">Usuário</th>
-                                <th class="p-2.5">Perfil</th>
-                                <th class="p-2.5">Status</th>
-                                <th class="p-2.5 text-right">Ação</th>
+                                <th class="p-2.5 bg-slate-50">Nome</th>
+                                <th class="p-2.5 bg-slate-50">Usuário</th>
+                                <th class="p-2.5 bg-slate-50">Perfil</th>
+                                <th class="p-2.5 bg-slate-50">Status</th>
+                                <th class="p-2.5 bg-slate-50 text-right">Ação</th>
                             </tr>
                         </thead>
                         <tbody id="tb-cad-vigilantes" class="divide-y"></tbody>
@@ -522,9 +748,21 @@
             </div>
         </section>
 
-        <!-- 5. RELATÓRIOS -->
+        <!-- 6. RELATÓRIOS -->
         <section id="sec-relatorios" class="tela hidden space-y-5">
             <div class="no-print bg-white p-4 rounded-lg shadow-sm border flex flex-wrap items-end gap-3">
+                <div class="flex-1 min-w-[220px]">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Buscar no Relatório</label>
+                    <div class="relative">
+                        <input type="text" id="rel-busca" oninput="renderRelatorio()"
+                            placeholder="Nome, placa, chave, departamento, documento, remetente, status, vigilante..."
+                            class="border p-2 pr-8 rounded text-sm w-full">
+                        <button type="button" onclick="limparFiltro('rel-busca', renderRelatorio)" title="Limpar busca"
+                            class="hidden id-clear-rel-busca absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold">
+                            ✕
+                        </button>
+                    </div>
+                </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Módulo</label>
                     <select id="rel-modulo" onchange="loadRelatorio()" class="border p-2 rounded text-sm">
@@ -532,6 +770,7 @@
                         <option value="pedestres">Pedestres</option>
                         <option value="frotas">Frotas</option>
                         <option value="encomendas">Encomendas</option>
+                        <option value="clavicularios">Claviculários</option>
                     </select>
                 </div>
                 <div>
@@ -548,8 +787,10 @@
                 </button>
                 <button type="button" onclick="gerarPdfRelatorio()"
                     class="inline-flex items-center gap-2 bg-red-700 hover:bg-red-800 text-white text-sm font-semibold px-4 py-2 rounded">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
                     </svg>
                     <span>Gerar PDF</span>
                 </button>
@@ -568,14 +809,14 @@
                     <table class="w-full text-left text-sm">
                         <thead class="bg-slate-50 border-b text-slate-600">
                             <tr>
-                                <th class="p-3">Entrada / Chegada</th>
-                                <th class="p-3">Saída / Retorno / Entrega</th>
+                                <th class="p-3">Entrada / Chegada / Retirada</th>
+                                <th class="p-3">Saída / Retorno / Entrega / Devolução</th>
                                 <th class="p-3">Módulo</th>
                                 <th class="p-3">Descrição</th>
                                 <th class="p-3">Detalhes</th>
                                 <th class="p-3">Status</th>
                                 <th class="p-3">Entrada Por</th>
-                                <th class="p-3">Saída / Entrega Por</th>
+                                <th class="p-3">Saída / Entrega / Devolução Por</th>
                             </tr>
                         </thead>
                         <tbody id="tb-relatorios" class="divide-y"></tbody>
@@ -586,21 +827,61 @@
     </main>
 
     <script>
-        let tipoPedestreAtual = 'Visitante';
+        let tipoPedestreAtual = 'Colaborador';
         let tipoFrotaAtual = 'FROTA';
         let veiculoFrotaSelecionadoId = null;
 
         let cachePedestres = [];
         let cacheFrotas = [];
         let cacheEncomendas = [];
+        let cacheChaves = [];
+        let cacheCadColaboradores = [];
+        let cacheCadFrotas = [];
+        let cacheMovChaves = [];
+        let cacheRelatorioBase = [];
 
         let apenasPendentesPedestres = false;
         let apenasPendentesFrotas = false;
         let apenasPendentesEncomendas = false;
+        let apenasPendentesChaves = false;
 
         const fmtHora = (d) => d ? new Date(d).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '-';
         const fmtDataHora = (d) => d ? new Date(d).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '-';
         const normalizarTexto = (v) => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        const chaveComparacao = (v) => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+        const normalizarPlaca = (p) => String(p || '').toUpperCase().replace(/[^A-Z0-9]/g, '').trim();
+
+        function renderCadastroColaboradores() {
+            const termo = normalizarTexto(document.getElementById('filtro-cad-colaboradores')?.value);
+            let lista = Array.isArray(cacheCadColaboradores) ? cacheCadColaboradores : [];
+
+            if (termo) {
+                lista = lista.filter(c =>
+                    normalizarTexto([c.nome, c.departamento, c.matricula, c.email].join(' ')).includes(termo)
+                );
+            }
+
+            const resumo = document.getElementById('resumo-cad-colaboradores');
+            if (resumo) {
+                resumo.innerText = `Exibindo ${lista.length} de ${cacheCadColaboradores.length}`;
+            }
+
+            document.getElementById('tb-cad-colaboradores').innerHTML = lista.map(c => `
+        <tr>
+            <td class="p-2.5 font-medium">${c.nome}</td>
+            <td class="p-2.5 text-slate-600">${c.departamento || '-'}</td>
+            <td class="p-2.5 text-slate-600">${c.matricula || '-'}</td>
+            <td class="p-2.5 text-slate-600">${c.email || '-'}</td>
+            <td class="p-2.5 text-right">
+                <button type="button" onclick="excluirColaborador(${c.id})"
+                    class="text-xs bg-red-50 text-red-700 hover:bg-red-100 px-2.5 py-1 rounded">
+                    Excluir
+                </button>
+            </td>
+        </tr>
+    `).join('') || '<tr><td colspan="5" class="p-3 text-center text-slate-400">Nenhum colaborador encontrado</td></tr>';
+        }
+
 
         function limparFiltro(inputId, renderFn) {
             const el = document.getElementById(inputId);
@@ -641,6 +922,13 @@
                     ? 'px-3 py-1.5 rounded text-xs font-semibold bg-emerald-700 text-white transition'
                     : 'px-3 py-1.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition';
                 renderEncomendas();
+            } else if (modulo === 'chaves') {
+                apenasPendentesChaves = !apenasPendentesChaves;
+                const btn = document.getElementById('btn-filtro-chv-pendentes');
+                btn.className = apenasPendentesChaves
+                    ? 'px-3 py-1.5 rounded text-xs font-semibold bg-purple-700 text-white transition'
+                    : 'px-3 py-1.5 rounded text-xs font-semibold bg-purple-100 text-purple-800 hover:bg-purple-200 transition';
+                renderMovimentacoesChaves();
             }
         }
 
@@ -668,6 +956,11 @@
             const telaLogin = document.getElementById('tela-login');
             const badge = document.getElementById('vigilante-logado');
             const boxAdmin = document.getElementById('box-admin-vigilantes');
+            const boxAdminChaves = document.getElementById('box-admin-chaves');
+            const btnCadastros = document.getElementById('btn-cadastros');
+            const btnAtalhoColab = document.getElementById('btn-atalho-cad-colab');
+            const btnAtalhoFrota = document.getElementById('btn-atalho-cad-frota');
+            const ehAdmin = isAdminAtual();
 
             if (vig && (vig.nome || vig.usuario)) {
                 telaLogin.classList.add('hidden');
@@ -677,8 +970,15 @@
                 badge.innerText = '-';
             }
 
-            if (boxAdmin) {
-                boxAdmin.classList.toggle('hidden', !isAdminAtual());
+            if (btnCadastros) btnCadastros.classList.toggle('hidden', !ehAdmin);
+            if (btnAtalhoColab) btnAtalhoColab.classList.toggle('hidden', !ehAdmin);
+            if (btnAtalhoFrota) btnAtalhoFrota.classList.toggle('hidden', !ehAdmin);
+            if (boxAdmin) boxAdmin.classList.toggle('hidden', !ehAdmin);
+            if (boxAdminChaves) boxAdminChaves.classList.toggle('hidden', !ehAdmin);
+
+            const secCadastros = document.getElementById('sec-cadastros');
+            if (!ehAdmin && secCadastros && !secCadastros.classList.contains('hidden')) {
+                selecionarAba('pedestres', 'p-busca-colab');
             }
         }
 
@@ -729,6 +1029,11 @@
         }
 
         function selecionarAba(nome, inputId) {
+            if (nome === 'cadastros' && !isAdminAtual()) {
+                alert('A aba de Cadastros é restrita ao usuário administrador.');
+                return;
+            }
+
             document.querySelectorAll('.tela').forEach(s => s.classList.add('hidden'));
             document.getElementById(`sec-${nome}`).classList.remove('hidden');
             document.querySelectorAll('.aba').forEach(b => {
@@ -740,13 +1045,21 @@
             ativo.classList.remove('text-slate-500');
 
             if (nome === 'relatorios') {
-                loadRelatorio();
+                loadRelatorio().then(() => {
+                    const el = document.getElementById('rel-busca');
+                    if (el) el.focus();
+                });
                 return;
             }
 
             if (nome === 'cadastros') {
                 atualizarInterfaceVigilante();
                 carregarListasCadastros();
+            }
+
+            if (nome === 'clavicularios') {
+                atualizarInterfaceVigilante();
+                loadClavicularios();
             }
 
             let focoId = inputId;
@@ -764,17 +1077,17 @@
             }
         }
 
-        // ================= COLABORADORES (PEDESTRES, MOTORISTA FROTA, ENCOMENDAS & CADASTROS) =================
+        // ================= COLABORADORES =================
         async function buscarColaboradores(termo, contexto) {
-            const boxId = contexto === 'frota'
-                ? 'sugestoes-colab-frota'
-                : (contexto === 'encomenda' ? 'sugestoes-colab-encomenda' : 'sugestoes-colab-pedestre');
+            const boxId = `sugestoes-colab-${contexto}`;
             const box = document.getElementById(boxId);
+            if (!box) return;
+
             const res = await fetch(`/api/colaboradores?q=${encodeURIComponent((termo || '').trim())}`);
             const lista = await res.json().catch(() => []);
 
             if (!Array.isArray(lista) || !lista.length) {
-                box.innerHTML = '<div class="p-2 text-xs text-slate-500">Nenhum colaborador encontrado na aba Cadastros</div>';
+                box.innerHTML = '<div class="p-2 text-xs text-slate-500">Nenhum colaborador encontrado. Solicite o cadastro ao administrador.</div>';
                 box.classList.remove('hidden');
                 return;
             }
@@ -789,6 +1102,8 @@
                     handler = `selecionarMotoristaFrota('${nomeSafe}')`;
                 } else if (contexto === 'encomenda') {
                     handler = `selecionarDestinatarioEncomenda('${nomeSafe}', '${deptoSafe}', '${emailSafe}', '${c.id}')`;
+                } else if (contexto === 'chave_retirada') {
+                    handler = `selecionarRetiranteChave('${nomeSafe}')`;
                 }
 
                 return `
@@ -853,13 +1168,28 @@
             document.getElementById('sugestoes-colab-encomenda').classList.add('hidden');
         }
 
+        function selecionarRetiranteChave(nome) {
+            document.getElementById('ch-retirado-por').value = nome;
+            document.getElementById('sugestoes-colab-chave_retirada').classList.add('hidden');
+        }
+
+        // ================= CADASTROS (ADMIN) =================
         async function carregarListasCadastros() {
-            const [colabs, frotas] = await Promise.all([
+            if (!isAdminAtual()) return;
+
+            const [colabs, frotas, chaves] = await Promise.all([
                 fetch('/api/colaboradores').then(r => r.json()).catch(() => []),
-                fetch('/api/frotas').then(r => r.json()).catch(() => [])
+                fetch('/api/frotas').then(r => r.json()).catch(() => []),
+                fetch('/api/chaves').then(r => r.json()).catch(() => [])
             ]);
 
-            document.getElementById('tb-cad-colaboradores').innerHTML = (Array.isArray(colabs) ? colabs : []).map(c => `
+            cacheCadColaboradores = Array.isArray(colabs) ? colabs : [];
+            cacheCadFrotas = Array.isArray(frotas) ? frotas : [];
+            if (Array.isArray(chaves)) {
+                cacheChaves = chaves;
+            }
+
+            document.getElementById('tb-cad-colaboradores').innerHTML = cacheCadColaboradores.map(c => `
                 <tr>
                     <td class="p-2.5 font-medium">${c.nome}</td>
                     <td class="p-2.5 text-slate-600">${c.departamento || '-'}</td>
@@ -874,7 +1204,7 @@
                 </tr>
             `).join('') || '<tr><td colspan="5" class="p-3 text-center text-slate-400">Nenhum colaborador cadastrado</td></tr>';
 
-            document.getElementById('tb-cad-frotas').innerHTML = (Array.isArray(frotas) ? frotas : []).map(f => `
+            document.getElementById('tb-cad-frotas').innerHTML = cacheCadFrotas.map(f => `
                 <tr>
                     <td class="p-2.5 font-bold">${f.placa}</td>
                     <td class="p-2.5 text-slate-700">${f.modelo}</td>
@@ -887,12 +1217,15 @@
                 </tr>
             `).join('') || '<tr><td colspan="3" class="p-3 text-center text-slate-400">Nenhum veículo de frota cadastrado</td></tr>';
 
-            if (isAdminAtual()) {
-                await carregarListaVigilantes();
-            }
+            renderCadastroChaves();
+            await carregarListaVigilantes();
         }
 
         async function salvarNovoColaborador() {
+            if (!isAdminAtual()) {
+                return alert('Apenas o administrador pode cadastrar colaboradores.');
+            }
+            const vig = getVigilanteAtual();
             const nome = document.getElementById('cad-c-nome').value.trim();
             const departamento = document.getElementById('cad-c-depto').value.trim();
             const matricula = document.getElementById('cad-c-mat').value.trim();
@@ -902,10 +1235,25 @@
                 return alert('Informe o nome completo do colaborador.');
             }
 
+            const nomeNorm = chaveComparacao(nome);
+            const matNorm = chaveComparacao(matricula);
+            const emailNorm = chaveComparacao(email);
+
+            const duplicado = cacheCadColaboradores.find(c => {
+                if (chaveComparacao(c.nome) === nomeNorm) return true;
+                if (matNorm && c.matricula && chaveComparacao(c.matricula) === matNorm) return true;
+                if (emailNorm && c.email && chaveComparacao(c.email) === emailNorm) return true;
+                return false;
+            });
+
+            if (duplicado) {
+                return alert(`Já existe um colaborador cadastrado com esses dados (${duplicado.nome}).`);
+            }
+
             const res = await fetch('/api/colaboradores', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ nome, departamento, matricula, email })
+                body: JSON.stringify({ solicitante_usuario: vig?.usuario || '', nome, departamento, matricula, email })
             });
 
             if (!res.ok) {
@@ -922,12 +1270,28 @@
         }
 
         async function excluirColaborador(id) {
+            if (!isAdminAtual()) {
+                return alert('Apenas o administrador pode excluir colaboradores.');
+            }
             if (!confirm('Deseja excluir este colaborador do cadastro?')) return;
-            await fetch(`/api/colaboradores/${id}`, { method: 'DELETE' });
+            const vig = getVigilanteAtual();
+            const res = await fetch(`/api/colaboradores/${id}?solicitante_usuario=${encodeURIComponent(vig?.usuario || '')}`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ solicitante_usuario: vig?.usuario || '' })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                return alert(data.error || 'Erro ao excluir colaborador.');
+            }
             carregarListasCadastros();
         }
 
         async function salvarNovaFrota() {
+            if (!isAdminAtual()) {
+                return alert('Apenas o administrador pode cadastrar veículos da frota.');
+            }
+            const vig = getVigilanteAtual();
             const placa = document.getElementById('cad-f-placa').value.trim().toUpperCase();
             const modelo = document.getElementById('cad-f-modelo').value.trim();
 
@@ -935,10 +1299,16 @@
                 return alert('Informe placa e modelo do veículo.');
             }
 
+            const placaComp = normalizarPlaca(placa);
+            const duplicada = cacheCadFrotas.find(f => normalizarPlaca(f.placa) === placaComp);
+            if (duplicada) {
+                return alert(`O veículo de placa ${duplicada.placa} (${duplicada.modelo}) já está cadastrado.`);
+            }
+
             const res = await fetch('/api/frotas', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ placa, modelo })
+                body: JSON.stringify({ solicitante_usuario: vig?.usuario || '', placa, modelo })
             });
 
             if (!res.ok) {
@@ -953,12 +1323,23 @@
         }
 
         async function excluirFrota(id) {
+            if (!isAdminAtual()) {
+                return alert('Apenas o administrador pode excluir veículos da frota.');
+            }
             if (!confirm('Deseja excluir este veículo da frota?')) return;
-            await fetch(`/api/frotas/${id}`, { method: 'DELETE' });
+            const vig = getVigilanteAtual();
+            const res = await fetch(`/api/frotas/${id}?solicitante_usuario=${encodeURIComponent(vig?.usuario || '')}`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ solicitante_usuario: vig?.usuario || '' })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                return alert(data.error || 'Erro ao excluir veículo da frota.');
+            }
             carregarListasCadastros();
         }
 
-        // ================= VIGILANTES / PORTEIROS (APENAS ADMIN) =================
         async function carregarListaVigilantes() {
             if (!isAdminAtual()) return;
             const vig = getVigilanteAtual();
@@ -1040,11 +1421,11 @@
             tipoPedestreAtual = tipo;
             const ehColab = tipo === 'Colaborador';
 
-            document.getElementById('tipo-btn-visitante').className = ehColab
-                ? 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition'
-                : 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-900 text-white transition';
-
             document.getElementById('tipo-btn-colaborador').className = ehColab
+                ? 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-900 text-white transition'
+                : 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+
+            document.getElementById('tipo-btn-visitante').className = !ehColab
                 ? 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-900 text-white transition'
                 : 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
 
@@ -1224,7 +1605,7 @@
             const lista = await res.json().catch(() => []);
 
             if (!Array.isArray(lista) || !lista.length) {
-                box.innerHTML = '<div class="p-2 text-xs text-slate-500">Nenhum veículo da frota encontrado na aba Cadastros</div>';
+                box.innerHTML = '<div class="p-2 text-xs text-slate-500">Nenhum veículo da frota encontrado. Solicite o cadastro ao administrador.</div>';
                 box.classList.remove('hidden');
                 return;
             }
@@ -1467,16 +1848,335 @@
             loadEncomendas();
         }
 
+        // ================= CLAVICULÁRIOS =================
+        function onInputBuscaChave(valor) {
+            document.getElementById('ch-id').value = '';
+            const hint = document.getElementById('ch-selecionada-hint');
+            if (hint) {
+                hint.className = 'text-[10px] text-slate-400 block mt-0.5';
+                hint.innerText = 'Apenas chaves disponíveis aparecem para retirada';
+            }
+            buscarChavesDisponiveis(valor);
+        }
+
+        async function buscarChavesDisponiveis(termo) {
+            const box = document.getElementById('sugestoes-chaves');
+            if (!box) return;
+
+            const termoNorm = normalizarTexto(termo);
+            const disponiveis = (Array.isArray(cacheChaves) ? cacheChaves : []).filter(c => {
+                if (c.status === 'EM_USO') return false;
+                if (!termoNorm) return true;
+                return normalizarTexto([c.codigo, c.nome_chave, c.departamento, c.descricao].join(' ')).includes(termoNorm);
+            });
+
+            if (!disponiveis.length) {
+                box.innerHTML = '<div class="p-2 text-xs text-slate-500">Nenhuma chave disponível encontrada</div>';
+                box.classList.remove('hidden');
+                return;
+            }
+
+            box.innerHTML = disponiveis.map(c => {
+                const label = `${c.codigo} - ${c.nome_chave} (${c.departamento})`;
+                const labelSafe = label.replace(/'/g, "\\'");
+                const deptoSafe = (c.departamento || '').replace(/'/g, "\\'");
+                return `
+                    <button type="button" onclick="selecionarChaveRetirada(${c.id}, '${labelSafe}', '${deptoSafe}')"
+                        class="w-full text-left px-3 py-2 text-xs hover:bg-purple-50 border-b last:border-b-0">
+                        <span class="font-bold text-slate-800">${c.codigo} — ${c.nome_chave}</span>
+                        <span class="text-purple-700 font-medium block">${c.departamento}${c.descricao ? ' • ' + c.descricao : ''}</span>
+                    </button>
+                `;
+            }).join('');
+            box.classList.remove('hidden');
+        }
+
+        function selecionarChaveRetirada(id, label, departamento) {
+            document.getElementById('ch-id').value = id;
+            document.getElementById('ch-busca-chave').value = label;
+            const hint = document.getElementById('ch-selecionada-hint');
+            if (hint) {
+                hint.className = 'text-[10px] text-purple-700 font-medium block mt-0.5';
+                hint.innerText = `Chave selecionada • Departamento: ${departamento}`;
+            }
+            document.getElementById('sugestoes-chaves').classList.add('hidden');
+        }
+
+        function renderCadastroChaves() {
+            const tbody = document.getElementById('tb-cad-chaves');
+            if (!tbody || !isAdminAtual()) return;
+
+            tbody.innerHTML = (Array.isArray(cacheChaves) ? cacheChaves : []).map(c => `
+                <tr>
+                    <td class="p-2.5 font-bold">${c.codigo}</td>
+                    <td class="p-2.5 font-medium">${c.nome_chave}${c.descricao ? `<span class="text-xs text-slate-500 block font-normal">${c.descricao}</span>` : ''}</td>
+                    <td class="p-2.5 text-slate-600">${c.departamento}</td>
+                    <td class="p-2.5">${c.status === 'EM_USO' ? '<span class="px-2 py-0.5 text-xs bg-amber-100 text-amber-800 rounded">Em Uso</span>' : '<span class="px-2 py-0.5 text-xs bg-emerald-100 text-emerald-800 rounded">Disponível</span>'}</td>
+                    <td class="p-2.5 text-right">
+                        <button type="button" onclick="excluirChave(${c.id})"
+                            class="text-xs bg-red-50 text-red-700 hover:bg-red-100 px-2.5 py-1 rounded">
+                            Excluir
+                        </button>
+                    </td>
+                </tr>
+            `).join('') || '<tr><td colspan="5" class="p-3 text-center text-slate-400">Nenhuma chave cadastrada</td></tr>';
+        }
+
+        async function salvarNovaChave() {
+            if (!isAdminAtual()) {
+                return alert('Apenas o administrador pode cadastrar chaves.');
+            }
+            const vig = getVigilanteAtual();
+            const codigo = document.getElementById('cad-ch-codigo').value.trim().toUpperCase();
+            const nome_chave = document.getElementById('cad-ch-nome').value.trim();
+            const departamento = document.getElementById('cad-ch-depto').value.trim();
+            const descricao = document.getElementById('cad-ch-desc').value.trim();
+
+            if (!codigo || !nome_chave || !departamento) {
+                return alert('Informe código, nome da chave e departamento.');
+            }
+
+            const codComp = chaveComparacao(codigo);
+            const chaveComp = chaveComparacao(nome_chave);
+            const deptoComp = chaveComparacao(departamento);
+
+            const duplicada = (Array.isArray(cacheChaves) ? cacheChaves : []).find(c =>
+                chaveComparacao(c.codigo) === codComp ||
+                (chaveComparacao(c.nome_chave) === chaveComp && chaveComparacao(c.departamento) === deptoComp)
+            );
+
+            if (duplicada) {
+                return alert(`Já existe uma chave cadastrada (${duplicada.codigo} - ${duplicada.nome_chave} / ${duplicada.departamento}).`);
+            }
+
+            const res = await fetch('/api/chaves', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    solicitante_usuario: vig?.usuario || '',
+                    codigo,
+                    nome_chave,
+                    departamento,
+                    descricao
+                })
+            });
+
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                return alert(data.error || 'Erro ao cadastrar chave.');
+            }
+
+            document.getElementById('cad-ch-codigo').value = '';
+            document.getElementById('cad-ch-nome').value = '';
+            document.getElementById('cad-ch-depto').value = '';
+            document.getElementById('cad-ch-desc').value = '';
+            await loadClavicularios();
+            alert('Chave cadastrada com sucesso.');
+        }
+
+        async function excluirChave(id) {
+            if (!isAdminAtual()) {
+                return alert('Apenas o administrador pode excluir chaves.');
+            }
+            if (!confirm('Deseja excluir esta chave do cadastro?')) return;
+            const vig = getVigilanteAtual();
+            const res = await fetch(`/api/chaves/${id}?solicitante_usuario=${encodeURIComponent(vig?.usuario || '')}`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ solicitante_usuario: vig?.usuario || '' })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                return alert(data.error || 'Erro ao excluir chave.');
+            }
+            await loadClavicularios();
+        }
+
+        function renderMovimentacoesChaves() {
+            atualizarBotaoLimpar('filtro-chaves');
+            const termo = normalizarTexto(document.getElementById('filtro-chaves')?.value);
+
+            let lista = Array.isArray(cacheMovChaves) ? cacheMovChaves : [];
+            if (apenasPendentesChaves) {
+                lista = lista.filter(m => m.status === 'EM_USO');
+            }
+            if (termo) {
+                lista = lista.filter(m => {
+                    const alvo = normalizarTexto([
+                        m.codigo_chave, m.nome_chave, m.departamento,
+                        m.retirado_por, m.devolvido_por,
+                        m.observacao_retirada, m.observacao_devolucao,
+                        m.status === 'EM_USO' ? 'em uso' : 'devolvida'
+                    ].join(' '));
+                    return alvo.includes(termo);
+                });
+            }
+
+            const resumo = document.getElementById('resumo-filtro-chaves');
+            if (resumo) {
+                resumo.innerText = `Exibindo ${lista.length} de ${cacheMovChaves.length}`;
+            }
+
+            document.getElementById('tb-chaves').innerHTML = lista.map(m => {
+                const devolucaoTexto = m.status === 'DEVOLVIDA'
+                    ? `${fmtDataHora(m.data_devolucao)} • <strong>${m.devolvido_por || '-'}</strong>`
+                    : '-';
+
+                return `
+                    <tr>
+                        <td class="p-3">${fmtDataHora(m.data_retirada)}</td>
+                        <td class="p-3">
+                            <span class="font-bold">${m.codigo_chave || ''} ${m.nome_chave}</span>
+                            <span class="text-xs text-slate-500 block">${m.departamento}${m.observacao_retirada ? ' • ' + m.observacao_retirada : ''}</span>
+                        </td>
+                        <td class="p-3 font-medium">${m.retirado_por}</td>
+                        <td class="p-3 text-slate-600">${devolucaoTexto}</td>
+                        <td class="p-3">${m.status === 'EM_USO' ? '<span class="px-2 py-0.5 text-xs bg-purple-100 text-purple-800 rounded">Em Uso</span>' : '<span class="px-2 py-0.5 text-xs bg-slate-200 rounded">Devolvida</span>'}</td>
+                        <td class="p-3 text-right">${m.status === 'EM_USO' ? `<button onclick="devolverChave(${m.id}, '${(m.retirado_por || '').replace(/'/g, "\\'")}')" class="bg-purple-700 hover:bg-purple-800 text-white px-2.5 py-1 rounded text-xs">Devolver</button>` : '-'}</td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="6" class="p-4 text-center text-slate-400">Nenhuma movimentação de chave encontrada</td></tr>';
+        }
+
+        async function loadClavicularios() {
+            const [chaves, movs] = await Promise.all([
+                fetch('/api/chaves').then(r => r.json()).catch(() => []),
+                fetch('/api/movimentacoes-chaves').then(r => r.json()).catch(() => [])
+            ]);
+
+            cacheChaves = Array.isArray(chaves) ? chaves : [];
+            cacheMovChaves = Array.isArray(movs) ? movs : [];
+
+            const emUsoCount = cacheMovChaves.filter(x => x.status === 'EM_USO').length;
+            const cntChv = document.getElementById('cnt-chv');
+            if (cntChv) cntChv.innerText = emUsoCount;
+
+            renderCadastroChaves();
+            renderMovimentacoesChaves();
+        }
+
+        async function registrarRetiradaChave(e) {
+            e.preventDefault();
+            const chave_id = Number(document.getElementById('ch-id').value);
+            const retirado_por = document.getElementById('ch-retirado-por').value.trim();
+            const observacao_retirada = document.getElementById('ch-obs-retirada').value.trim() || null;
+            const dataManual = montarDataManual(
+                document.getElementById('ch-data').value,
+                document.getElementById('ch-hora').value
+            );
+
+            if (!chave_id) {
+                return alert('Selecione uma chave disponível da lista.');
+            }
+            if (!retirado_por) {
+                return alert('Informe quem irá retirar a chave.');
+            }
+
+            const res = await fetch('/api/movimentacoes-chaves/retirar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chave_id,
+                    retirado_por,
+                    observacao_retirada,
+                    registrado_por: getNomeVigilante(),
+                    ...(dataManual ? { data_retirada: dataManual } : {})
+                })
+            });
+
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                return alert(data.error || 'Erro ao registrar retirada da chave.');
+            }
+
+            e.target.reset();
+            document.getElementById('ch-id').value = '';
+            const hint = document.getElementById('ch-selecionada-hint');
+            if (hint) {
+                hint.className = 'text-[10px] text-slate-400 block mt-0.5';
+                hint.innerText = 'Apenas chaves disponíveis aparecem para retirada';
+            }
+            await loadClavicularios();
+        }
+
+        async function devolverChave(id, sugestaoNome = '') {
+            const devolvido_por = prompt('Quem está devolvendo a chave?', sugestaoNome || '');
+            if (!devolvido_por || !devolvido_por.trim()) return;
+
+            const res = await fetch(`/api/movimentacoes-chaves/${id}/devolver`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    devolvido_por: devolvido_por.trim(),
+                    finalizado_por: getNomeVigilante()
+                })
+            });
+
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                return alert(data.error || 'Erro ao registrar devolução da chave.');
+            }
+            await loadClavicularios();
+        }
+
         // ================= RELATÓRIOS & PDF =================
+        function renderRelatorio() {
+            atualizarBotaoLimpar('rel-busca');
+            const termo = normalizarTexto(document.getElementById('rel-busca')?.value);
+            const inicio = document.getElementById('rel-inicio').value;
+            const fim = document.getElementById('rel-fim').value;
+
+            let linhas = Array.isArray(cacheRelatorioBase) ? cacheRelatorioBase : [];
+            if (termo) {
+                linhas = linhas.filter(r => {
+                    const alvo = normalizarTexto([
+                        r.modulo,
+                        r.descricao,
+                        r.detalhe,
+                        r.status,
+                        r.registrado_por,
+                        r.acao_por,
+                        fmtDataHora(r.data),
+                        r.data_saida ? fmtDataHora(r.data_saida) : ''
+                    ].join(' '));
+                    return alvo.includes(termo);
+                });
+            }
+
+            const textoModulo = document.getElementById('rel-modulo').selectedOptions[0].text;
+            const periodoTexto = (inicio || fim) ? ` • Período: ${inicio || '...'} até ${fim || '...'}` : '';
+            const buscaTexto = termo ? ` • Filtro: "${document.getElementById('rel-busca').value.trim()}"` : '';
+            const totalTexto = linhas.length !== cacheRelatorioBase.length
+                ? `Exibindo: ${linhas.length} de ${cacheRelatorioBase.length}`
+                : `Total: ${linhas.length}`;
+
+            document.getElementById('rel-subtitulo').innerText = `Módulo: ${textoModulo}${periodoTexto}${buscaTexto} • ${totalTexto}`;
+            document.getElementById('rel-emitido-por').innerText = `Emitido por: ${getNomeVigilante()} • ${new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}`;
+
+            document.getElementById('tb-relatorios').innerHTML = linhas.map(r => `
+                <tr>
+                    <td class="p-3">${fmtDataHora(r.data)}</td>
+                    <td class="p-3">${r.data_saida ? fmtDataHora(r.data_saida) : '-'}</td>
+                    <td class="p-3 font-medium">${r.modulo}</td>
+                    <td class="p-3 font-semibold">${r.descricao}</td>
+                    <td class="p-3 text-slate-600">${r.detalhe}</td>
+                    <td class="p-3">${r.status}</td>
+                    <td class="p-3 text-slate-600">${r.registrado_por}</td>
+                    <td class="p-3 text-slate-600">${r.acao_por}</td>
+                </tr>
+            `).join('') || '<tr><td colspan="8" class="p-4 text-center text-slate-400">Nenhum registro encontrado</td></tr>';
+        }
+
         async function loadRelatorio() {
             const modulo = document.getElementById('rel-modulo').value;
             const inicio = document.getElementById('rel-inicio').value;
             const fim = document.getElementById('rel-fim').value;
 
-            const [ped, fro, enc] = await Promise.all([
+            const [ped, fro, enc, chvMov] = await Promise.all([
                 fetch('/api/pedestres').then(r => r.json()).catch(() => []),
                 fetch('/api/veiculos').then(r => r.json()).catch(() => []),
-                fetch('/api/encomendas').then(r => r.json()).catch(() => [])
+                fetch('/api/encomendas').then(r => r.json()).catch(() => []),
+                fetch('/api/movimentacoes-chaves').then(r => r.json()).catch(() => [])
             ]);
 
             let linhas = [];
@@ -1526,6 +2226,21 @@
                 });
             }
 
+            if (modulo === 'todos' || modulo === 'clavicularios') {
+                (Array.isArray(chvMov) ? chvMov : []).forEach(m => {
+                    linhas.push({
+                        data: m.data_retirada,
+                        data_saida: m.data_devolucao,
+                        modulo: 'Claviculários',
+                        descricao: `${m.codigo_chave || ''} - ${m.nome_chave} (${m.departamento})`.trim(),
+                        detalhe: `Retirado por: ${m.retirado_por}${m.devolvido_por ? ' • Devolvido por: ' + m.devolvido_por : ''}${m.observacao_retirada ? ' • ' + m.observacao_retirada : ''}`,
+                        status: m.status === 'EM_USO' ? 'Em Uso' : 'Devolvida',
+                        registrado_por: m.registrado_por || '-',
+                        acao_por: m.finalizado_por || '-'
+                    });
+                });
+            }
+
             if (inicio) {
                 const dtIni = new Date(`${inicio}T00:00:00`);
                 linhas = linhas.filter(l => l.data && new Date(l.data) >= dtIni);
@@ -1536,28 +2251,12 @@
             }
 
             linhas.sort((a, b) => new Date(b.data || 0) - new Date(a.data || 0));
-
-            const textoModulo = document.getElementById('rel-modulo').selectedOptions[0].text;
-            const periodoTexto = (inicio || fim) ? ` • Período: ${inicio || '...'} até ${fim || '...'}` : '';
-            document.getElementById('rel-subtitulo').innerText = `Módulo: ${textoModulo}${periodoTexto} • Total: ${linhas.length}`;
-            document.getElementById('rel-emitido-por').innerText = `Emitido por: ${getNomeVigilante()} • ${new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}`;
-
-            document.getElementById('tb-relatorios').innerHTML = linhas.map(r => `
-                <tr>
-                    <td class="p-3">${fmtDataHora(r.data)}</td>
-                    <td class="p-3">${r.data_saida ? fmtDataHora(r.data_saida) : '-'}</td>
-                    <td class="p-3 font-medium">${r.modulo}</td>
-                    <td class="p-3 font-semibold">${r.descricao}</td>
-                    <td class="p-3 text-slate-600">${r.detalhe}</td>
-                    <td class="p-3">${r.status}</td>
-                    <td class="p-3 text-slate-600">${r.registrado_por}</td>
-                    <td class="p-3 text-slate-600">${r.acao_por}</td>
-                </tr>
-            `).join('') || '<tr><td colspan="8" class="p-4 text-center text-slate-400">Nenhum registro encontrado</td></tr>';
+            cacheRelatorioBase = linhas;
+            renderRelatorio();
         }
 
         function gerarPdfRelatorio() {
-            loadRelatorio();
+            renderRelatorio();
             requestAnimationFrame(() => window.print());
         }
 
@@ -1566,6 +2265,7 @@
                 loadPedestres(),
                 loadFrotas(),
                 loadEncomendas(),
+                loadClavicularios(),
                 loadRelatorio(),
                 carregarListasCadastros()
             ]);
@@ -1573,21 +2273,27 @@
 
         document.addEventListener('click', (e) => {
             if (!e.target.closest('#p-busca-colab') && !e.target.closest('#sugestoes-colab-pedestre')) {
-                document.getElementById('sugestoes-colab-pedestre').classList.add('hidden');
+                document.getElementById('sugestoes-colab-pedestre')?.classList.add('hidden');
             }
             if (!e.target.closest('#f-motorista-busca') && !e.target.closest('#sugestoes-colab-frota')) {
-                document.getElementById('sugestoes-colab-frota').classList.add('hidden');
+                document.getElementById('sugestoes-colab-frota')?.classList.add('hidden');
             }
             if (!e.target.closest('#f-busca') && !e.target.closest('#sugestoes-frota')) {
-                document.getElementById('sugestoes-frota').classList.add('hidden');
+                document.getElementById('sugestoes-frota')?.classList.add('hidden');
             }
             if (!e.target.closest('#e-dest') && !e.target.closest('#sugestoes-colab-encomenda')) {
-                document.getElementById('sugestoes-colab-encomenda').classList.add('hidden');
+                document.getElementById('sugestoes-colab-encomenda')?.classList.add('hidden');
+            }
+            if (!e.target.closest('#ch-busca-chave') && !e.target.closest('#sugestoes-chaves')) {
+                document.getElementById('sugestoes-chaves')?.classList.add('hidden');
+            }
+            if (!e.target.closest('#ch-retirado-por') && !e.target.closest('#sugestoes-colab-chave_retirada')) {
+                document.getElementById('sugestoes-colab-chave_retirada')?.classList.add('hidden');
             }
         });
 
         atualizarInterfaceVigilante();
-        setTipoPedestre('Visitante');
+        setTipoPedestre('Colaborador');
         setTipoFrota('FROTA');
         carregarTudo();
     </script>

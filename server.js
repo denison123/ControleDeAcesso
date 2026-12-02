@@ -38,6 +38,38 @@ function resolverDataManual(valor) {
     return Number.isNaN(dt.getTime()) ? new Date() : dt;
 }
 
+async function verificarAdmin(req, res, next) {
+    try {
+        const usuarioReq = String(
+            req.body?.solicitante_usuario || req.query?.solicitante_usuario || req.headers['x-usuario'] || ''
+        )
+            .trim()
+            .toLowerCase();
+
+        if (!usuarioReq) {
+            return res.status(403).json({ error: 'Apenas o administrador pode realizar esta operação.' });
+        }
+
+        const { rows } = await pool.query(
+            `SELECT perfil, usuario
+             FROM vigilantes
+             WHERE LOWER(usuario) = $1 AND ativo = TRUE
+             LIMIT 1`,
+            [usuarioReq]
+        );
+
+        const vig = rows[0];
+        if (!vig || (String(vig.perfil).toUpperCase() !== 'ADMIN' && String(vig.usuario).toLowerCase() !== 'admin')) {
+            return res.status(403).json({ error: 'Permissão negada: perfil ADMIN obrigatório.' });
+        }
+
+        return next();
+    } catch (err) {
+        console.error('Erro ao verificar permissão de admin:', err);
+        return res.status(500).json({ error: 'Erro interno ao validar permissão.' });
+    }
+}
+
 async function enviarEmailEncomenda(encomenda) {
     if (!mailTransporter) return;
 
@@ -142,7 +174,7 @@ app.get('/api/colaboradores', async (req, res) => {
     try {
         if (!termo) {
             const todos = await pool.query(
-                'SELECT id, nome, departamento, matricula, email FROM colaboradores ORDER BY nome ASC LIMIT 50'
+                'SELECT id, nome, departamento, matricula, email FROM colaboradores ORDER BY nome ASC'
             );
             return res.json(todos.rows);
         }
@@ -164,7 +196,7 @@ app.get('/api/colaboradores', async (req, res) => {
     }
 });
 
-app.post('/api/colaboradores', async (req, res) => {
+app.post('/api/colaboradores', verificarAdmin, async (req, res) => {
     const { nome, departamento, matricula, email } = req.body;
     if (!nome || !String(nome).trim()) {
         return res.status(400).json({ error: 'Nome do colaborador é obrigatório.' });
@@ -187,7 +219,7 @@ app.post('/api/colaboradores', async (req, res) => {
     }
 });
 
-app.delete('/api/colaboradores/:id', async (req, res) => {
+app.delete('/api/colaboradores/:id', verificarAdmin, async (req, res) => {
     try {
         await pool.query('DELETE FROM colaboradores WHERE id = $1', [req.params.id]);
         res.json({ ok: true });
@@ -222,7 +254,7 @@ app.get('/api/frotas', async (req, res) => {
     }
 });
 
-app.post('/api/frotas', async (req, res) => {
+app.post('/api/frotas', verificarAdmin, async (req, res) => {
     const { placa, modelo, km_atual } = req.body;
     if (!placa || !String(placa).trim() || !modelo || !String(modelo).trim()) {
         return res.status(400).json({ error: 'Placa e Modelo são obrigatórios.' });
@@ -247,7 +279,7 @@ app.post('/api/frotas', async (req, res) => {
     }
 });
 
-app.delete('/api/frotas/:id', async (req, res) => {
+app.delete('/api/frotas/:id', verificarAdmin, async (req, res) => {
     try {
         await pool.query('DELETE FROM frotas_veiculos WHERE id = $1', [req.params.id]);
         res.json({ ok: true });
@@ -507,73 +539,31 @@ app.get('/api/relatorios', async (req, res) => {
     const { dataInicio, dataFim, modulo = 'todos' } = req.query;
     try {
         const params = [];
-        let filtroDataPed = '';
-        let filtroDataVei = '';
-        let filtroDataEnc = '';
+        const condicoes = [];
 
+        if (modulo && modulo !== 'todos') {
+            params.push(String(modulo));
+            condicoes.push(`modulo_chave = $${params.length}`);
+        }
         if (dataInicio) {
             params.push(`${dataInicio} 00:00:00`);
-            const idxIni = `$${params.length}`;
-            filtroDataPed += ` AND data_entrada >= ${idxIni}`;
-            filtroDataVei += ` AND data_entrada_saida >= ${idxIni}`;
-            filtroDataEnc += ` AND data_chegada >= ${idxIni}`;
+            condicoes.push(`data_inicio >= $${params.length}`);
         }
         if (dataFim) {
             params.push(`${dataFim} 23:59:59`);
-            const idxFim = `$${params.length}`;
-            filtroDataPed += ` AND data_entrada <= ${idxFim}`;
-            filtroDataVei += ` AND data_entrada_saida <= ${idxFim}`;
-            filtroDataEnc += ` AND data_chegada <= ${idxFim}`;
+            condicoes.push(`data_inicio <= $${params.length}`);
         }
 
-        const linhas = [];
-
-        if (modulo === 'todos' || modulo === 'pedestres') {
-            const rPed = await pool.query(
-                `SELECT id, 'Pedestre' AS modulo, nome AS descricao, tipo AS detalhe,
-                        status, data_entrada AS data_evento,
-                        COALESCE(registrado_por, 'Não informado') AS registrado_por,
-                        COALESCE(finalizado_por, '-') AS acao_por
-                 FROM portaria_pedestres
-                 WHERE 1=1 ${filtroDataPed}
-                 ORDER BY id DESC LIMIT 200`,
-                params
-            );
-            linhas.push(...rPed.rows);
-        }
-
-        if (modulo === 'todos' || modulo === 'veiculos') {
-            const rVei = await pool.query(
-                `SELECT id, 'Veículo/Frota' AS modulo, (placa || ' - ' || modelo) AS descricao,
-                        (tipo_operacao || ' (' || motorista || ')') AS detalhe,
-                        status, data_entrada_saida AS data_evento,
-                        COALESCE(registrado_por, 'Não informado') AS registrado_por,
-                        COALESCE(finalizado_por, '-') AS acao_por
-                 FROM portaria_veiculos
-                 WHERE 1=1 ${filtroDataVei}
-                 ORDER BY id DESC LIMIT 200`,
-                params
-            );
-            linhas.push(...rVei.rows);
-        }
-
-        if (modulo === 'todos' || modulo === 'encomendas') {
-            const rEnc = await pool.query(
-                `SELECT id, 'Encomenda' AS modulo, destinatario AS descricao,
-                        (remetente || ' - ' || tipo_volume) AS detalhe,
-                        status, data_chegada AS data_evento,
-                        COALESCE(registrado_por, 'Não informado') AS registrado_por,
-                        COALESCE(entregue_por, '-') AS acao_por
-                 FROM portaria_encomendas
-                 WHERE 1=1 ${filtroDataEnc}
-                 ORDER BY id DESC LIMIT 200`,
-                params
-            );
-            linhas.push(...rEnc.rows);
-        }
-
-        linhas.sort((a, b) => new Date(b.data_evento) - new Date(a.data_evento));
-        res.json(linhas);
+        const whereClause = condicoes.length ? `WHERE ${condicoes.join(' AND ')}` : '';
+        const result = await pool.query(
+            `SELECT *
+             FROM vw_relatorio_portaria
+             ${whereClause}
+             ORDER BY data_inicio DESC NULLS LAST
+             LIMIT 500`,
+            params
+        );
+        res.json(result.rows);
     } catch (err) {
         console.error('Erro em GET /api/relatorios:', err);
         res.status(500).json({ error: 'Erro interno ao gerar relatório.' });
@@ -581,7 +571,7 @@ app.get('/api/relatorios', async (req, res) => {
 });
 
 // ================= CRUD DE VIGILANTES =================
-app.get('/api/vigilantes', async (req, res) => {
+app.get('/api/vigilantes', verificarAdmin, async (req, res) => {
     try {
         const result = await pool.query(
             'SELECT id, nome, usuario, perfil, ativo FROM vigilantes ORDER BY nome ASC'
@@ -593,7 +583,7 @@ app.get('/api/vigilantes', async (req, res) => {
     }
 });
 
-app.post('/api/vigilantes', async (req, res) => {
+app.post('/api/vigilantes', verificarAdmin, async (req, res) => {
     const { nome, usuario, senha, perfil } = req.body;
     if (!nome || !String(nome).trim() || !usuario || !String(usuario).trim() || !senha || !String(senha).trim()) {
         return res.status(400).json({ error: 'Nome, usuário e senha são obrigatórios.' });
@@ -621,13 +611,233 @@ app.post('/api/vigilantes', async (req, res) => {
     }
 });
 
-app.delete('/api/vigilantes/:id', async (req, res) => {
+app.delete('/api/vigilantes/:id', verificarAdmin, async (req, res) => {
     try {
         await pool.query('DELETE FROM vigilantes WHERE id = $1', [req.params.id]);
         res.json({ ok: true });
     } catch (err) {
         console.error('Erro em DELETE /api/vigilantes/:id:', err);
         res.status(500).json({ error: 'Erro interno ao excluir vigilante.' });
+    }
+});
+
+// Listar chaves cadastradas (com filtro opcional ?q=)
+app.get('/api/chaves', async (req, res) => {
+    try {
+        const q = String(req.query.q || '').trim();
+        if (!q) {
+            const { rows } = await pool.query(
+                'SELECT * FROM chaves_departamento ORDER BY departamento ASC, codigo ASC, nome_chave ASC'
+            );
+            return res.json(rows);
+        }
+        const { rows } = await pool.query(
+            `SELECT * FROM chaves_departamento
+             WHERE codigo ILIKE $1 OR nome_chave ILIKE $1 OR departamento ILIKE $1 OR COALESCE(descricao, '') ILIKE $1
+             ORDER BY departamento ASC, codigo ASC, nome_chave ASC`,
+            [`%${q}%`]
+        );
+        return res.json(rows);
+    } catch (err) {
+        console.error('Erro ao listar chaves:', err);
+        return res.status(500).json({ error: 'Erro ao listar chaves.' });
+    }
+});
+
+// Cadastrar nova chave de departamento (APENAS ADMIN)
+app.post('/api/chaves', verificarAdmin, async (req, res) => {
+    try {
+        const codigo = String(req.body.codigo || '').trim().toUpperCase();
+        const nome_chave = String(req.body.nome_chave || '').trim();
+        const departamento = String(req.body.departamento || '').trim();
+        const descricao = req.body.descricao ? String(req.body.descricao).trim() : null;
+
+        if (!codigo || !nome_chave || !departamento) {
+            return res.status(400).json({ error: 'Código, nome da chave e departamento são obrigatórios.' });
+        }
+
+        const { rows } = await pool.query(
+            `INSERT INTO chaves_departamento (codigo, nome_chave, departamento, descricao, status)
+             VALUES ($1, $2, $3, $4, 'DISPONIVEL')
+             RETURNING *`,
+            [codigo, nome_chave, departamento, descricao]
+        );
+        return res.status(201).json(rows[0]);
+    } catch (err) {
+        if (err.code === '23505') {
+            return res.status(400).json({ error: 'Já existe uma chave cadastrada com este código.' });
+        }
+        console.error('Erro ao cadastrar chave:', err);
+        return res.status(500).json({ error: 'Erro ao cadastrar chave.' });
+    }
+});
+
+// Excluir chave cadastrada (APENAS ADMIN)
+app.delete('/api/chaves/:id', verificarAdmin, async (req, res) => {
+    try {
+        const id = Number(req.params.id);
+        const { rows: emUso } = await pool.query(
+            `SELECT id FROM movimentacoes_chaves WHERE chave_id = $1 AND status = 'EM_USO' LIMIT 1`,
+            [id]
+        );
+        if (emUso.length) {
+            return res.status(400).json({ error: 'Não é possível excluir uma chave que está em uso.' });
+        }
+
+        await pool.query('DELETE FROM chaves_departamento WHERE id = $1', [id]);
+        return res.json({ ok: true });
+    } catch (err) {
+        console.error('Erro ao excluir chave:', err);
+        return res.status(500).json({ error: 'Erro ao excluir chave.' });
+    }
+});
+
+// Listar movimentações de chaves
+app.get('/api/movimentacoes-chaves', async (req, res) => {
+    try {
+        const { rows } = await pool.query(
+            'SELECT * FROM movimentacoes_chaves ORDER BY data_retirada DESC, id DESC'
+        );
+        return res.json(rows);
+    } catch (err) {
+        console.error('Erro ao listar movimentações de chaves:', err);
+        return res.status(500).json({ error: 'Erro ao listar movimentações de chaves.' });
+    }
+});
+
+// Registrar retirada de chave (Vigilante)
+app.post('/api/movimentacoes-chaves/retirar', async (req, res) => {
+    const client = await pool.connect();
+    try {
+        const chave_id = Number(req.body.chave_id);
+        const retirado_por = String(req.body.retirado_por || '').trim();
+        const observacao_retirada = req.body.observacao_retirada
+            ? String(req.body.observacao_retirada).trim()
+            : null;
+        const registrado_por = req.body.registrado_por
+            ? String(req.body.registrado_por).trim()
+            : 'Não informado';
+        const data_retirada = req.body.data_retirada ? new Date(req.body.data_retirada) : new Date();
+
+        if (!chave_id || !retirado_por) {
+            return res.status(400).json({ error: 'Selecione a chave e informe quem irá retirar.' });
+        }
+
+        await client.query('BEGIN');
+
+        const { rows: chaves } = await client.query(
+            'SELECT * FROM chaves_departamento WHERE id = $1 FOR UPDATE',
+            [chave_id]
+        );
+        const chave = chaves[0];
+        if (!chave) {
+            await client.query('ROLLBACK');
+            return res.status(404).json({ error: 'Chave não encontrada.' });
+        }
+        if (chave.status === 'EM_USO') {
+            await client.query('ROLLBACK');
+            return res.status(400).json({ error: 'Esta chave já está em uso no momento.' });
+        }
+
+        const { rows: movRows } = await client.query(
+            `INSERT INTO movimentacoes_chaves (
+                 chave_id, codigo_chave, nome_chave, departamento,
+                 retirado_por, observacao_retirada, data_retirada, registrado_por, status
+             ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'EM_USO')
+             RETURNING *`,
+            [
+                chave.id,
+                chave.codigo,
+                chave.nome_chave,
+                chave.departamento,
+                retirado_por,
+                observacao_retirada,
+                Number.isNaN(data_retirada.getTime()) ? new Date() : data_retirada,
+                registrado_por
+            ]
+        );
+
+        await client.query(
+            `UPDATE chaves_departamento SET status = 'EM_USO' WHERE id = $1`,
+            [chave.id]
+        );
+
+        await client.query('COMMIT');
+        return res.status(201).json(movRows[0]);
+    } catch (err) {
+        await client.query('ROLLBACK');
+        console.error('Erro ao registrar retirada de chave:', err);
+        return res.status(500).json({ error: 'Erro ao registrar retirada de chave.' });
+    } finally {
+        client.release();
+    }
+});
+
+// Registrar devolução de chave (Vigilante)
+app.put('/api/movimentacoes-chaves/:id/devolver', async (req, res) => {
+    const client = await pool.connect();
+    try {
+        const id = Number(req.params.id);
+        const devolvido_por = String(req.body.devolvido_por || '').trim();
+        const observacao_devolucao = req.body.observacao_devolucao
+            ? String(req.body.observacao_devolucao).trim()
+            : null;
+        const finalizado_por = req.body.finalizado_por
+            ? String(req.body.finalizado_por).trim()
+            : 'Não informado';
+        const data_devolucao = req.body.data_devolucao ? new Date(req.body.data_devolucao) : new Date();
+
+        if (!devolvido_por) {
+            return res.status(400).json({ error: 'Informe quem está devolvendo a chave.' });
+        }
+
+        await client.query('BEGIN');
+
+        const { rows: movs } = await client.query(
+            'SELECT * FROM movimentacoes_chaves WHERE id = $1 FOR UPDATE',
+            [id]
+        );
+        const mov = movs[0];
+        if (!mov) {
+            await client.query('ROLLBACK');
+            return res.status(404).json({ error: 'Movimentação de chave não encontrada.' });
+        }
+        if (mov.status === 'DEVOLVIDA') {
+            await client.query('ROLLBACK');
+            return res.status(400).json({ error: 'Esta chave já foi devolvida.' });
+        }
+
+        const { rows: atualizadas } = await client.query(
+            `UPDATE movimentacoes_chaves
+             SET devolvido_por = $1,
+                 observacao_devolucao = $2,
+                 data_devolucao = $3,
+                 finalizado_por = $4,
+                 status = 'DEVOLVIDA'
+             WHERE id = $5
+             RETURNING *`,
+            [
+                devolvido_por,
+                observacao_devolucao,
+                Number.isNaN(data_devolucao.getTime()) ? new Date() : data_devolucao,
+                finalizado_por,
+                id
+            ]
+        );
+
+        await client.query(
+            `UPDATE chaves_departamento SET status = 'DISPONIVEL' WHERE id = $1`,
+            [mov.chave_id]
+        );
+
+        await client.query('COMMIT');
+        return res.json(atualizadas[0]);
+    } catch (err) {
+        await client.query('ROLLBACK');
+        console.error('Erro ao registrar devolução de chave:', err);
+        return res.status(500).json({ error: 'Erro ao registrar devolução de chave.' });
+    } finally {
+        client.release();
     }
 });
 
