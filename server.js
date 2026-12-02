@@ -22,14 +22,14 @@ const pool = new Pool({
 
 const mailTransporter = process.env.SMTP_HOST
     ? nodemailer.createTransport({
-          host: process.env.SMTP_HOST,
-          port: Number(process.env.SMTP_PORT) || 587,
-          secure: Number(process.env.SMTP_PORT) === 465,
-          auth: {
-              user: process.env.SMTP_USER,
-              pass: process.env.SMTP_PASS,
-          },
-      })
+        host: process.env.SMTP_HOST,
+        port: Number(process.env.SMTP_PORT) || 587,
+        secure: Number(process.env.SMTP_PORT) === 465,
+        auth: {
+            user: process.env.SMTP_USER,
+            pass: process.env.SMTP_PASS,
+        },
+    })
     : null;
 
 function resolverDataManual(valor) {
@@ -405,6 +405,11 @@ app.post('/api/veiculos', async (req, res) => {
         registrado_por,
         data_entrada_saida
     } = req.body;
+
+    if (!placa || !String(placa).trim() || !modelo || !String(modelo).trim() || !motorista || !String(motorista).trim()) {
+        return res.status(400).json({ error: 'Placa, modelo e motorista são obrigatórios.' });
+    }
+
     const statusInicial = tipo_operacao === 'FROTA_SAIDA' ? 'EM_TRANSITO' : 'NO_PATIO';
     try {
         const dataMovResolvida = resolverDataManual(data_entrada_saida);
@@ -413,7 +418,7 @@ app.post('/api/veiculos', async (req, res) => {
                 (tipo_operacao, veiculo_frota_id, placa, modelo, motorista, destino_origem, km_inicial, observacao, status, registrado_por, data_entrada_saida)
              VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING *`,
             [
-                tipo_operacao,
+                tipo_operacao || 'FROTA_SAIDA',
                 veiculo_frota_id || null,
                 String(placa).trim().toUpperCase(),
                 String(modelo).trim(),
